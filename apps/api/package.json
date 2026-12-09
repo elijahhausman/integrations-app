@@ -1,0 +1,25 @@
+{
+  "name": "hono-app",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "type": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.3",
+    "@hono/standard-validator": "^0.4.1",
+    "axios": "^1.22.0",
+    "hono": "^4.13.16",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@workspace/integrations": "workspace:*",
+    "@workspace/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.0",
+    "typescript": "catalog:"
+  }
+}

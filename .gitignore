@@ -1,0 +1,15 @@
+# turbo
+.turbo
+
+# cloudflare
+.wrangler
+
+# packages
+node_modules
+
+# build outputs
+dist
+
+# .env files
+.env*
+!.env.example

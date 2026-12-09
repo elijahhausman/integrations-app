@@ -1,0 +1,22 @@
+{
+	"name": "nango-worker",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+    "build": "tsc",
+		"start": "wrangler dev",
+    "type": "tsc --noEmit"
+	},
+	"dependencies": {
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+    "@workspace/schemas": "workspace:*",
+    "@workspace/tsconfig": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"wrangler": "^4"
+	}
+}

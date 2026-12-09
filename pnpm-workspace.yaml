@@ -1,0 +1,18 @@
+packages:
+  - "apps/**"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+catalog:
+  "@types/node": "26.6.11"
+  typescript: "^7.0.2"
+  zod: "^4.6.7"
+  
+supportedArchitectures:
+  os:
+    - win32
+  cpu:
+    - arm64

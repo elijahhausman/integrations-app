@@ -1,0 +1,19 @@
+{
+  "extends": "./base.json",
+  "compilerOptions": {
+    "types": ["node"],
+		"lib": ["ES2022"],
+
+    "module": "NodeNext",
+		"moduleResolution": "NodeNext",
+
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+
+		"noEmit": false,
+    "declaration": true,
+		"declarationMap": true,
+    
+		"rewriteRelativeImportExtensions": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+	"name": "integrations-platform",
+	"private": true,
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"start": "turbo run start",
+		"type": "turbo run type"
+	},
+	"devDependencies": {
+		"turbo": "2.11.14",
+		"typescript": "catalog:"
+	},
+	"engines": {
+		"node": "^26"
+	},
+	"packageManager": "pnpm@12.26.0",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.26.0",
+			"onFail": "warn"
+		}
+	},
+	"workspaces": [
+		"apps/**",
+		"packages/*"
+	]
+}
