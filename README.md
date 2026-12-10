@@ -15,6 +15,7 @@
 
 - Turned the project into a turbo monorepo, which has the apps folder and the packages folder. The apps folder is where the API and Cloudflare workers live, and the packages folder is where the shared schemas, integration logic, and shared tsconfig live
 - Updated the sync worker to parse the event its processing against a schema (currently the `nangoWebhookSchema`, based on a shared utility) for type-safety and so that invalid events are ignored. Also made it so that the worker logs specific fields of the Nango event to the console for debugging
+- Deleted the initial `/messages` API route that was used for testing
 - Made it so that pnpm targets ARM64 packages instead of WIN64 packages
 - Published the initial commit to GitHub
 - Created this initial log

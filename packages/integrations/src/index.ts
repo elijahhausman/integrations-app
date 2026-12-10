@@ -1,1 +1,1 @@
-export * from "./nango.ts";
+export * from "./lib/nango.ts";

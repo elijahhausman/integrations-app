@@ -22,7 +22,7 @@ const cloudflareSchema = z.object({
   CF_QUEUE_ID: z.string(),
 });
 
-const envSchema = z.union([apiSchema, cloudflareSchema]);
+const envSchema = z.intersection(apiSchema, cloudflareSchema);
 
 const env = loadEnv(envSchema);
 
