@@ -1,6 +1,6 @@
 {
 	"name": "@workspace/integrations",
-	"version": "0.1.0",
+	"version": "0.0.0",
 	"private": true,
 	"type": "module",
 	"main": "./dist/index.js",
@@ -16,6 +16,7 @@
 		"type": "tsc --noEmit"
 	},
 	"dependencies": {
+    "@workspace/database": "workspace:*",
     "@nangohq/node": "^0.72.7",
 		"zod": "catalog:"
 	},
