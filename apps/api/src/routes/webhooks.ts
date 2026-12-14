@@ -1,8 +1,7 @@
 import { nango } from "@workspace/integrations";
+import { enqueueEvent } from "@workspace/queues";
 
 import { Hono } from "hono";
-
-import { enqueueEvent } from "../lib/queues.ts";
 
 const app = new Hono();
 

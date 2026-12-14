@@ -4,9 +4,9 @@ import axios from "axios";
 
 import { env } from "./env.ts";
 
-const apiKey = env.CF_API_KEY;
-const accountId = env.CF_ACCOUNT_ID;
-const queueId = env.CF_QUEUE_ID;
+const apiKey = env.CLOUDFLARE_API_KEY;
+const accountId = env.CLOUDFLARE_ACCOUNT_ID;
+const queueId = env.CLOUDFLARE_QUEUE_ID;
 
 const api = axios.create({
   baseURL: `https://api.cloudflare.com/client/v4/accounts/${accountId}/queues/${queueId}/messages`,
