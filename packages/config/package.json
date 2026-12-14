@@ -1,5 +1,5 @@
 {
-	"name": "@workspace/tsconfig",
+	"name": "@workspace/config",
 	"version": "0.1.0",
 	"private": true
 }
