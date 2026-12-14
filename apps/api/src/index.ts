@@ -5,6 +5,8 @@ import { Hono } from 'hono'
 import { logger } from "hono/logger";
 
 import { env } from "./lib/env.ts";
+
+import integrations from "./routes/integrations.ts";
 import webhooks from "./routes/webhooks.ts";
 
 const app = new Hono().basePath("/api/v1");
@@ -15,6 +17,7 @@ app.get("/health", (c) => {
   return c.text("Hello Hono!");
 });
 
+app.route('/integrations', integrations);
 app.route('/webhooks', webhooks);
 
 serve({

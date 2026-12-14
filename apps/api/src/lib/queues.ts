@@ -1,3 +1,5 @@
+import type { QueuePayload } from "@workspace/queues";
+
 import axios from "axios";
 
 import { env } from "./env.ts";
@@ -19,7 +21,7 @@ type EnqueueEventResult =
 
 async function enqueueEvent(event: unknown): Promise<EnqueueEventResult> {
   const jobId = crypto.randomUUID();
-  const payload = { jobId, event };
+  const payload: QueuePayload = { event, jobId };
   
   try {
     await api.post("/", {

@@ -1,4 +1,5 @@
-import { nangoWebhookSchema, parsePayload } from "@workspace/schemas";
+import { nangoWebhookSchema } from "@workspace/integrations";
+import { parsePayload } from "@workspace/queues";
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
