@@ -16,6 +16,7 @@
 		"type": "tsc --noEmit"
 	},
 	"dependencies": {
+    "axios": "^1.22.0",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
