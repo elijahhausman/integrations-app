@@ -1,6 +1,6 @@
 {
 	"name": "nango-worker",
-	"version": "0.1.0",
+	"version": "0.0.0",
 	"private": true,
 	"scripts": {
 		"deploy": "wrangler deploy",
@@ -10,12 +10,12 @@
     "type": "tsc --noEmit"
 	},
 	"dependencies": {
+    "@workspace/integrations": "workspace:*",
+    "@workspace/queues": "workspace:*",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
     "@workspace/config": "workspace:*",
-    "@workspace/integrations": "workspace:*",
-    "@workspace/queues": "workspace:*",
 		"@types/node": "catalog:",
     "dotenv": "catalog:",
 		"typescript": "catalog:",

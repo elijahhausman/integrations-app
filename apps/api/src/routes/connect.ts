@@ -6,7 +6,6 @@ import {
 } from "@workspace/integrations";
 
 import { sValidator } from "@hono/standard-validator";
-
 import { Hono } from "hono";
 
 const app = new Hono();

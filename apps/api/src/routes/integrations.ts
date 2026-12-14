@@ -1,5 +1,3 @@
-import { nango } from "@workspace/integrations";
-
 import { Hono } from "hono";
 
 const app = new Hono();
