@@ -24,8 +24,8 @@ app.post("/nango", async (c) => {
 });
 
 app.onError((error, c) => {
-  console.error("An error occured with Nango:", error.message);
-  return c.json({ message: "An unexpected error has occured. Please try again." }, 500);
+  console.error("/api/v1/webhooks:", error.message);
+  return c.json({ message: "Unable to fulfill your request at this time." }, 500);
 });
 
 export default app;

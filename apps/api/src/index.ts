@@ -4,6 +4,7 @@ import { logger } from "hono/logger";
 
 import { env } from "./lib/env.ts";
 
+import connect from "./routes/connect.ts";
 import integrations from "./routes/integrations.ts";
 import webhooks from "./routes/webhooks.ts";
 
@@ -15,6 +16,7 @@ app.get("/health", (c) => {
   return c.text("Hello Hono!");
 });
 
+app.route('/connect', connect);
 app.route('/integrations', integrations);
 app.route('/webhooks', webhooks);
 

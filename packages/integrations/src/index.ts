@@ -1,2 +1,2 @@
-export * from "./lib/schemas.ts";
-export * from "./lib/nango.ts";
+export * from "./actions/index.ts";
+export * from "./lib/index.ts";

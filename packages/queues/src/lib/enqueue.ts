@@ -24,14 +24,10 @@ async function enqueueEvent(event: unknown): Promise<EnqueueEventResult> {
   const payload: QueuePayload = { event, jobId };
   
   try {
-    await api.post("/", {
-      body: payload
-    });
-
+    await api.post("/", { body: payload });
     return { success: true, jobId };
   } catch (error) {
     console.error(`An error occured with Cloudflare:`, error);
-
     return { success: false, error };
   };
 };

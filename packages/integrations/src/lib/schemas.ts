@@ -1,18 +1,38 @@
 import { z } from "zod";
 
-// === Shared Schemas ===
+// Shared schemas
+
+const tagsSchema = z.object({
+  user_id: z.string(),
+  workspace_id: z.string(),
+});
 
 const errorSchema = z.object({
   type: z.string(),
   description: z.string(),
 });
 
-// === Connection Schemas ===
+type NangoTags = z.infer<typeof tagsSchema>;
+type NangoError = z.infer<typeof errorSchema>;
 
-const tagsSchema = z.object({
-  user_id: z.string(),
-  workspace_id: z.string(),
+export { tagsSchema, errorSchema };
+export type { NangoTags, NangoError };
+
+// Connect schemas
+
+const connectSessionSchema = z.object({
+  tags: tagsSchema,
+  integrationId: z.string(),
 });
+
+const reconnectSessionSchema = z.object({
+  connectionId: z.string(),
+  integrationId: z.string(),
+});
+
+export { connectSessionSchema, reconnectSessionSchema };
+
+// Connection schemas
 
 const nangoConnectionBaseSchema = z.object({
   type: z.literal("auth"),
@@ -39,7 +59,11 @@ const nangoConnectionSchema = z.discriminatedUnion("success", [
   nangoConnectionFailureSchema,
 ]);
 
-// === Sync Schemas ===
+type NangoConnection = z.infer<typeof nangoConnectionSchema>;
+
+export { nangoConnectionSchema, type NangoConnection };
+
+// Sync schemas
 
 const checkpointsKeySchema = z.record(
   z.string(),
@@ -85,7 +109,11 @@ const nangoSyncSchema = z.discriminatedUnion("success", [
   nangoSyncFailureSchema,
 ]);
 
-// === Forward Schemas ===
+type NangoSync = z.infer<typeof nangoSyncSchema>;
+
+export { nangoSyncSchema, type NangoSync };
+
+// Forward schemas
 
 const nangoForwardSchema = z.object({
   type: z.literal("forward"),
@@ -96,7 +124,11 @@ const nangoForwardSchema = z.object({
   unverified: z.boolean().optional()
 })
 
-// === Exports ===
+type NangoForward = z.infer<typeof nangoForwardSchema>;
+
+export { nangoForwardSchema, type NangoForward };
+
+// Webhook schema
 
 const nangoWebhookSchema = z.discriminatedUnion("type", [
   nangoConnectionSchema,
@@ -105,12 +137,5 @@ const nangoWebhookSchema = z.discriminatedUnion("type", [
 ]);
 
 type NangoWebhook = z.infer<typeof nangoWebhookSchema>;
-type NangoConnection = z.infer<typeof nangoConnectionSchema>;
-type NangoSync = z.infer<typeof nangoSyncSchema>;
-type NangoForward = z.infer<typeof nangoForwardSchema>;
 
-type NangoTags = z.infer<typeof tagsSchema>;
-type NangoError = z.infer<typeof errorSchema>;
-
-export { nangoWebhookSchema, nangoConnectionSchema, nangoSyncSchema, nangoForwardSchema };
-export type { NangoWebhook, NangoConnection, NangoSync, NangoForward, NangoTags, NangoError };
+export { nangoWebhookSchema, type NangoWebhook };

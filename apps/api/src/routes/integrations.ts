@@ -37,8 +37,8 @@ app.get("/:id", async (c) => {
 });
 
 app.onError((error, c) => {
-  console.error("An error occured with the integrations API:", error.message);
-  return c.json({ message: "An unexpected error has occured. Please try again." }, 500);
+  console.error("api/v1/integrations:", error.message);
+  return c.json({ message: "Unable to fulfill your request at this time." }, 500);
 });
 
 export default app;
