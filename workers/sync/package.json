@@ -17,6 +17,7 @@
     "@workspace/integrations": "workspace:*",
     "@workspace/queues": "workspace:*",
 		"@types/node": "catalog:",
+    "dotenv": "catalog:",
 		"typescript": "catalog:",
 		"wrangler": "^4"
 	}

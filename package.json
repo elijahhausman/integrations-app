@@ -1,5 +1,5 @@
 {
-	"name": "integrations-platform",
+	"name": "integrations-app",
 	"private": true,
 	"scripts": {
 		"dev": "turbo run dev",
@@ -24,7 +24,8 @@
 		}
 	},
 	"workspaces": [
-		"apps/**",
+		"apps/*",
+    "workers/*",
 		"packages/*"
 	]
 }

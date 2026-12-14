@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 import { nangoWebhookSchema } from "@workspace/integrations";
 import { parsePayload } from "@workspace/queues";
 
