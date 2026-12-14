@@ -1,9 +1,11 @@
 import { z } from "zod";
 
-const queueSchema = z.object({
+const queuePayloadSchema = z.object({
   event: z.unknown(),
   jobId: z.uuid(),
 });
+
+type QueuePayload = z.infer<typeof queuePayloadSchema>;
 
 type ParsePayloadResult<T> =
   | { success: true; event: T; jobId: string }
@@ -13,7 +15,7 @@ function parsePayload<S extends z.ZodType>(
   schema: S,
   payload: unknown
 ): ParsePayloadResult<z.output<S>> {
-  const envelope = queueSchema.safeParse(payload);
+  const envelope = queuePayloadSchema.safeParse(payload);
 
   if (!envelope.success) {
     return {
@@ -38,4 +40,4 @@ function parsePayload<S extends z.ZodType>(
   };
 }
 
-export { queueSchema, parsePayload };
+export { parsePayload, type QueuePayload };

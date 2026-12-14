@@ -13,8 +13,9 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-    "@workspace/schemas": "workspace:*",
-    "@workspace/tsconfig": "workspace:*",
+    "@workspace/config": "workspace:*",
+    "@workspace/integrations": "workspace:*",
+    "@workspace/queues": "workspace:*",
 		"@types/node": "catalog:",
 		"typescript": "catalog:",
 		"wrangler": "^4"

@@ -1,5 +1,5 @@
 {
-  "extends": "@workspace/tsconfig/node.json",
+  "extends": "@workspace/config/tsconfig/node.json",
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./dist"

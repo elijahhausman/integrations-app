@@ -15,8 +15,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@workspace/config": "workspace:*",
     "@workspace/integrations": "workspace:*",
-    "@workspace/tsconfig": "workspace:*",
+    "@workspace/queues": "workspace:*",
     "@types/node": "catalog:",
     "dotenv": "^18.0.10",
     "tsx": "^4.23.0",
