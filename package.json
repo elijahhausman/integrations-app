@@ -8,6 +8,7 @@
 		"type": "turbo run type"
 	},
 	"devDependencies": {
+		"railway": "^3.22.0",
 		"turbo": "2.11.14",
 		"typescript": "catalog:"
 	},
