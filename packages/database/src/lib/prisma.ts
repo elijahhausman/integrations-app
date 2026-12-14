@@ -1,0 +1,21 @@
+import { PrismaPg } from "@prisma/adapter-pg";
+
+import { PrismaClient } from "../generated/prisma/client.ts";
+import { env } from "./env.ts";
+
+const globalForPrisma = globalThis as unknown as {
+	prisma: PrismaClient;
+};
+
+const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
+
+export const prisma = globalForPrisma.prisma || new PrismaClient({ adapter });
+
+if (process.env.NODE_ENV !== "production") {
+	globalForPrisma.prisma = prisma;
+}
+
+export * from "../generated/prisma/enums.ts";
+
+export * from "../generated/prisma/client.ts";
+export type * from "../generated/prisma/client.ts";

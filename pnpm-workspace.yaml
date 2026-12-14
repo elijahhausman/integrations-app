@@ -4,12 +4,15 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  "@prisma/engines": true
   esbuild: true
+  prisma: true
   workerd: true
 
 catalog:
   "@types/node": "26.6.11"
   dotenv: "^18.0.10"
+  tsx: "^4.23.0"
   typescript: "^7.0.2"
   zod: "^4.6.7"
   

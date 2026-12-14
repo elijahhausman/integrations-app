@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Connection {
+  id            String @id @default(cuid())
+  connectionId  String @unique
+  integrationId String
+
+  userId        String
+  workspaceId   String
+
+  externalId    String
+  metadata      Json?
+
+  status        ConnectionStatus @default(PENDING)
+
+  deletedAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([workspaceId, userId, integrationId, externalId])
+  @@index([workspaceId, userId, status])
+  @@index([status, createdAt])
+  @@map("connections")
+}
+
+model Cursor {
+  id            String  @id @default(cuid())
+  connectionId  String
+  integrationId String
+  
+  model         String
+  cursor        String? 
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([connectionId, integrationId, model])
+  @@map("cursors")
+}
+
+model Message {
+  id            String @id @default(cuid())
+  connectionId  String
+  integrationId String
+  model         String
+  externalId    String
+
+  threadId      String?
+  snippet       String? @db.Text
+  payload       Json
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([connectionId, integrationId, model, externalId])
+  @@map("messages")
+}
+
+enum ConnectionStatus {
+  /// The connection flow has started but hasn't finished
+  PENDING
+  /// The connection is healthy
+  CONNECTED
+  /// The user needs to reauthenticate the connection
+  REAUTH_REQUIRED
+  /// The user removed the connection
+  DELETED
+}
