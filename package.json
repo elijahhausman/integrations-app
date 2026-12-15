@@ -5,9 +5,13 @@
 		"dev": "turbo run dev --filter=./apps/*",
 		"build": "turbo run build",
 		"start": "turbo run start",
-		"type": "turbo run type"
+		"type": "turbo run type",
+    "format": "biome format .",
+    "lint": "biome lint .",
+    "check": "biome check ."
 	},
 	"devDependencies": {
+    "@biomejs/biome": "catalog:",
 		"railway": "^3.22.0",
 		"turbo": "2.11.14",
 		"typescript": "catalog:"

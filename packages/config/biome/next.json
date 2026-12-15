@@ -1,0 +1,30 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"extends": ["./base.json"],
+	"files": {
+		"includes": ["**", "!node_modules", "!dist", "!build", "!.next"]
+	},
+  "tailwind": {
+    "stylesheet": "./src/globals.css"
+  },
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"linter": {
+		"rules": {
+			"nursery": {
+				"useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        }
+			}
+		},
+		"domains": {
+			"next": "recommended",
+			"react": "recommended",
+      "tailwind": "recommended"
+		}
+	}
+}

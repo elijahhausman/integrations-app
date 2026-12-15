@@ -1,4 +1,4 @@
-import { prisma, Prisma } from "./prisma.ts";
+import { prisma, type Prisma } from "./prisma.ts";
 import { handlePrismaError, PrismaError } from "./errors.ts";
 
 export function usePrisma<A = void, T = unknown>(
