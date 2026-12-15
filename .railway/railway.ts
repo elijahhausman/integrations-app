@@ -1,11 +1,11 @@
 import {
   defineRailway,
-  project,
-  group,
-  service,
   empty,
+  group,
   postgres,
+  project,
   redis,
+  service,
   volume,
 } from "railway/iac";
 
@@ -15,7 +15,7 @@ export default defineRailway((ctx) => {
 
   const database = postgres("postgres", { region });
   const cache = redis("redis", { region });
-  const workerData = volume("sync-volume", { region })
+  const workerData = volume("sync-volume", { region });
 
   const api = service("api", {
     source: empty(),
@@ -39,7 +39,7 @@ export default defineRailway((ctx) => {
     start: "pnpm --filter sync start",
 
     volumeMounts: {
-      "/data": workerData 
+      "/data": workerData,
     },
 
     env: {
@@ -61,12 +61,7 @@ export default defineRailway((ctx) => {
     },
   });
 
-  const backend = group("Backend", [
-    api,
-    worker,
-    database,
-    cache
-  ]);
+  const backend = group("Backend", [api, worker, database, cache]);
 
   return project("integrations-app", {
     resources: [backend, web],

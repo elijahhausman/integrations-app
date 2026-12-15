@@ -29,14 +29,17 @@ app.get("/:id", async (c) => {
 
   if (!integration) {
     return c.text(`Integration "${id}" not found.`, 404);
-  };
+  }
 
   return c.json(integration, 200);
 });
 
 app.onError((error, c) => {
   console.error("api/v1/integrations:", error.message);
-  return c.json({ message: "Unable to fulfill your request at this time." }, 500);
+  return c.json(
+    { message: "Unable to fulfill your request at this time." },
+    500,
+  );
 });
 
 export default app;

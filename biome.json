@@ -1,4 +1,4 @@
 {
-  "root": false,
-  "extends": ["@workspace/config/biome/base"]
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@workspace/config/biome/base.json"]
 }

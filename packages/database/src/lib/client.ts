@@ -1,8 +1,8 @@
-import { prisma, type Prisma } from "./prisma.ts";
 import { handlePrismaError, PrismaError } from "./errors.ts";
+import { type Prisma, prisma } from "./prisma.ts";
 
 export function usePrisma<A = void, T = unknown>(
-  fn: (tx: Prisma.TransactionClient, args: A) => Promise<T>
+  fn: (tx: Prisma.TransactionClient, args: A) => Promise<T>,
 ) {
   return async (...args: A extends void ? [] : [args: A]): Promise<T> => {
     try {
@@ -14,9 +14,9 @@ export function usePrisma<A = void, T = unknown>(
 
       if (handledError) {
         throw new PrismaError(handledError);
-      };
+      }
 
       throw error;
-    };
+    }
   };
-};
+}

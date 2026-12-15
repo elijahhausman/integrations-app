@@ -13,7 +13,7 @@ type ParsePayloadResult<T> =
 
 function parsePayload<S extends z.ZodType>(
   schema: S,
-  payload: unknown
+  payload: unknown,
 ): ParsePayloadResult<z.output<S>> {
   const envelope = queuePayloadSchema.safeParse(payload);
 
@@ -22,7 +22,7 @@ function parsePayload<S extends z.ZodType>(
       success: false,
       error: envelope.error.message,
     };
-  };
+  }
 
   const parsed = schema.safeParse(envelope.data.event);
 
@@ -31,7 +31,7 @@ function parsePayload<S extends z.ZodType>(
       success: false,
       error: parsed.error.message,
     };
-  };
+  }
 
   return {
     success: true,

@@ -1,24 +1,24 @@
 {
-	"name": "nango-worker",
-	"version": "0.0.0",
-	"private": true,
-	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
+  "name": "nango-worker",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
     "build": "tsc",
-		"start": "wrangler dev",
-    "type": "tsc --noEmit"
-	},
-	"dependencies": {
+    "start": "wrangler dev",
+    "type": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
     "@workspace/integrations": "workspace:*",
     "@workspace/queues": "workspace:*",
-		"zod": "catalog:"
-	},
-	"devDependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
     "@workspace/config": "workspace:*",
-		"@types/node": "catalog:",
+    "@types/node": "catalog:",
     "dotenv": "catalog:",
-		"typescript": "catalog:",
-		"wrangler": "^4"
-	}
+    "typescript": "catalog:",
+    "wrangler": "^4"
+  }
 }

@@ -19,3 +19,7 @@
 - Made it so that pnpm targets ARM64 packages instead of WIN64 packages
 - Published the initial commit to GitHub
 - Created this initial log
+
+12/14/26:
+
+- Thats a lot

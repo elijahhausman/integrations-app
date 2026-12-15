@@ -1,5 +1,5 @@
-import { serve } from '@hono/node-server'
-import { Hono } from 'hono'
+import { serve } from "@hono/node-server";
+import { Hono } from "hono";
 
 import { env } from "./lib/env.ts";
 
@@ -14,14 +14,17 @@ app.get("/health", (c) => {
   return c.text("Hello Hono!");
 });
 
-app.route('/connect', connect);
-app.route('/connections', connections);
-app.route('/integrations', integrations);
-app.route('/webhooks', webhooks);
+app.route("/connect", connect);
+app.route("/connections", connections);
+app.route("/integrations", integrations);
+app.route("/webhooks", webhooks);
 
-serve({
-  fetch: app.fetch,
-  port: env.PORT
-}, (info) => {
-  console.log(`Server is running on http://localhost:${info.port}`)
-});
+serve(
+  {
+    fetch: app.fetch,
+    port: env.PORT,
+  },
+  (info) => {
+    console.log(`Server is running on http://localhost:${info.port}`);
+  },
+);

@@ -209,6 +209,9 @@ importers:
       '@biomejs/biome':
         specifier: 'catalog:'
         version: 2.6.11
+      '@workspace/config':
+        specifier: workspace:*
+        version: link:packages/config
       railway:
         specifier: ^3.22.0
         version: 3.22.0

@@ -10,8 +10,8 @@ app.post("/nango", async (c) => {
   const isValid = nango.verifyIncomingWebhookRequest(rawBody, c.req.header());
 
   if (!isValid) {
-    return c.json({ success: false, message: 'Invalid signature' }, 401);
-  };
+    return c.json({ success: false, message: "Invalid signature" }, 401);
+  }
 
   const nangoWebhook = JSON.parse(rawBody);
   const result = await enqueueEvent(nangoWebhook);
@@ -25,7 +25,10 @@ app.post("/nango", async (c) => {
 
 app.onError((error, c) => {
   console.error("/api/v1/webhooks:", error.message);
-  return c.json({ message: "Unable to fulfill your request at this time." }, 500);
+  return c.json(
+    { message: "Unable to fulfill your request at this time." },
+    500,
+  );
 });
 
 export default app;

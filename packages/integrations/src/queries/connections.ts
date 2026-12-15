@@ -8,20 +8,18 @@ interface IConnection {
   workspaceId: string;
 }
 
-const getConnections = usePrisma(
-  async (tx, args): Promise<IConnection[]> => {
-    const connections = await tx.connection.findMany({
-      select: {
-        id: true,
-        integrationId: true,
-        connectionId: true,
-        userId: true,
-        workspaceId: true,
-      }
-    });
+const getConnections = usePrisma(async (tx, args): Promise<IConnection[]> => {
+  const connections = await tx.connection.findMany({
+    select: {
+      id: true,
+      integrationId: true,
+      connectionId: true,
+      userId: true,
+      workspaceId: true,
+    },
+  });
 
-    return connections;
-  }
-);
+  return connections;
+});
 
 export { getConnections };

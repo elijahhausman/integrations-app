@@ -15,8 +15,8 @@ const errorSchema = z.object({
 type NangoTags = z.infer<typeof tagsSchema>;
 type NangoError = z.infer<typeof errorSchema>;
 
-export { tagsSchema, errorSchema };
-export type { NangoTags, NangoError };
+export type { NangoError, NangoTags };
+export { errorSchema, tagsSchema };
 
 // Connect schemas
 
@@ -61,13 +61,13 @@ const nangoConnectionSchema = z.discriminatedUnion("success", [
 
 type NangoConnection = z.infer<typeof nangoConnectionSchema>;
 
-export { nangoConnectionSchema, type NangoConnection };
+export { type NangoConnection, nangoConnectionSchema };
 
 // Sync schemas
 
 const checkpointsKeySchema = z.record(
   z.string(),
-  z.union([z.string(), z.number(), z.boolean()])
+  z.union([z.string(), z.number(), z.boolean()]),
 );
 
 const checkpointsSchema = z.object({
@@ -111,7 +111,7 @@ const nangoSyncSchema = z.discriminatedUnion("success", [
 
 type NangoSync = z.infer<typeof nangoSyncSchema>;
 
-export { nangoSyncSchema, type NangoSync };
+export { type NangoSync, nangoSyncSchema };
 
 // Forward schemas
 
@@ -121,21 +121,21 @@ const nangoForwardSchema = z.object({
   providerConfigKey: z.string(),
   from: z.string(),
   payload: z.unknown(),
-  unverified: z.boolean().optional()
-})
+  unverified: z.boolean().optional(),
+});
 
 type NangoForward = z.infer<typeof nangoForwardSchema>;
 
-export { nangoForwardSchema, type NangoForward };
+export { type NangoForward, nangoForwardSchema };
 
 // Webhook schema
 
 const nangoWebhookSchema = z.discriminatedUnion("type", [
   nangoConnectionSchema,
   nangoSyncSchema,
-  nangoForwardSchema
+  nangoForwardSchema,
 ]);
 
 type NangoWebhook = z.infer<typeof nangoWebhookSchema>;
 
-export { nangoWebhookSchema, type NangoWebhook };
+export { type NangoWebhook, nangoWebhookSchema };

@@ -1,8 +1,11 @@
 "server only";
 
-import { nango, type NangoTags } from "../lib/index.ts";
+import { type NangoTags, nango } from "../lib/index.ts";
 
-export async function createConnectSession(integrationId: string, tags: NangoTags) {
+export async function createConnectSession(
+  integrationId: string,
+  tags: NangoTags,
+) {
   /*
     In the future:
     - Check that creating another connection won't excede the users connection limit for that integration, and if it does, return a 409 with a custom message
@@ -10,16 +13,18 @@ export async function createConnectSession(integrationId: string, tags: NangoTag
   */
 
   const requestId = crypto.randomUUID();
-  
+
   try {
     const { data } = await nango.createConnectSession({
       tags: { ...tags, requestId },
       allowed_integrations: [integrationId],
     });
-    
+
     return { success: true, data };
   } catch (error) {
-    console.error(`An error occured with Nango while creating a reconnect session: ${error}`);
-    return { success: false }
+    console.error(
+      `An error occured with Nango while creating a reconnect session: ${error}`,
+    );
+    return { success: false };
   }
-};
+}
