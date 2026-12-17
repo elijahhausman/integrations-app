@@ -1,33 +1,38 @@
-import type { QueuePayload } from "@workspace/queues";
+import type { Prisma } from "@workspace/database";
+import { createJob, type QueuePayload } from "@workspace/queues";
 
 import axios from "axios";
 
-import { env } from "./env.ts";
+import { getEnv } from "./env.ts";
 
-const apiKey = env.CLOUDFLARE_API_KEY;
-const accountId = env.CLOUDFLARE_ACCOUNT_ID;
-const queueId = env.CLOUDFLARE_QUEUE_ID;
+type EnqueueEventResult = { jobId: string };
 
-const api = axios.create({
-  baseURL: `https://api.cloudflare.com/client/v4/accounts/${accountId}/queues/${queueId}/messages`,
-  headers: {
-    Authorization: `Bearer ${apiKey}`,
-  },
-});
+async function enqueueEvent(
+  event: Prisma.InputJsonValue,
+): Promise<EnqueueEventResult> {
+  const env = getEnv();
 
-type EnqueueEventResult =
-  { success: true; jobId: string } | { success: false; error: unknown };
+  const apiKey = env.CLOUDFLARE_API_KEY;
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID;
+  const queueId = env.CLOUDFLARE_QUEUE_ID;
 
-async function enqueueEvent(event: unknown): Promise<EnqueueEventResult> {
+  const api = axios.create({
+    baseURL: `https://api.cloudflare.com/client/v4/accounts/${accountId}/queues/${queueId}/messages`,
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+    },
+  });
+
   const jobId = crypto.randomUUID();
   const payload: QueuePayload = { event, jobId };
 
+  await createJob({ jobId, payload: event });
+
   try {
     await api.post("/", { body: payload });
-    return { success: true, jobId };
+    return { jobId };
   } catch (error) {
-    console.error(`An error occured with Cloudflare:`, error);
-    return { success: false, error };
+    throw new Error(`Cloudflare failed to enqueue an event: ${error}`);
   }
 }
 
