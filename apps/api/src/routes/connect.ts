@@ -16,7 +16,7 @@ app.post("/", sValidator("json", connectSessionSchema), async (c) => {
 
   const result = await createConnectSession(integrationId, tags);
 
-  if (!result.success) {
+  if (!result) {
     return c.json(
       { success: false, message: "Unable to create your connect session." },
       500,
@@ -35,7 +35,7 @@ app.post(
 
     const result = await createReconnectSession(integrationId, connectionId);
 
-    if (!result.success) {
+    if (!result) {
       return c.json(
         { success: false, message: "Unable to create your reconnect session." },
         500,
@@ -47,7 +47,7 @@ app.post(
 );
 
 app.onError((error, c) => {
-  console.error("[api/v1/connect]:", error.message);
+  console.error("api/v1/connect:", error.message);
   return c.json(
     { message: "Unable to fulfill your request at this time." },
     500,

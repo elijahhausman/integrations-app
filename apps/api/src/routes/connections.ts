@@ -1,11 +1,11 @@
-import { getConnections } from "@workspace/integrations";
+import { queries } from "@workspace/integrations";
 
 import { Hono } from "hono";
 
 const app = new Hono();
 
 app.get("/", async (c) => {
-  const connections = await getConnections();
+  const connections = await queries.listConnections();
 
   return c.json(connections, 200);
 });

@@ -1,34 +1,19 @@
+import { findIntegration, listIntegrations } from "@workspace/integrations";
 import { Hono } from "hono";
 
 const app = new Hono();
 
-const integrations = [
-  {
-    id: "google-mail",
-    name: "Gmail",
-    description: "Connect your emails and communication style",
-    limit: 3,
-    scopes: ["Outlook.Mail"],
-  },
-  {
-    id: "notion",
-    name: "Notion",
-    description: "Import your knowledge bases and internal systems",
-    limit: 3,
-    scopes: ["Notion.Read"],
-  },
-];
-
 app.get("/", async (c) => {
+  const integrations = listIntegrations();
   return c.json(integrations, 200);
 });
 
 app.get("/:id", async (c) => {
   const id = c.req.param("id");
-  const integration = integrations.find((item) => item.id === id);
+  const integration = findIntegration(id);
 
   if (!integration) {
-    return c.text(`Integration "${id}" not found.`, 404);
+    return c.text(`Integration "${id}" hasn't been implemented yet.`, 404);
   }
 
   return c.json(integration, 200);

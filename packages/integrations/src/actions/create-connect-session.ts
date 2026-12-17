@@ -20,6 +20,6 @@ export async function createConnectSession(
       allowed_integrations: [integrationId],
     });
   } catch (error) {
-    throw new Error(`Nango failed to create a reconnect session: ${error}`);
+    console.error(`Nango failed to create a reconnect session:`, error);
   }
 }

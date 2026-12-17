@@ -1,4 +1,4 @@
-import { nango } from "@workspace/integrations";
+import { getNango } from "@workspace/integrations";
 import { enqueueEvent } from "@workspace/queues";
 
 import { Hono } from "hono";
@@ -7,7 +7,10 @@ const app = new Hono();
 
 app.post("/nango", async (c) => {
   const rawBody = await c.req.text();
-  const isValid = nango.verifyIncomingWebhookRequest(rawBody, c.req.header());
+  const isValid = getNango().verifyIncomingWebhookRequest(
+    rawBody,
+    c.req.header(),
+  );
 
   if (!isValid) {
     return c.json({ success: false, message: "Invalid signature" }, 401);
@@ -16,8 +19,11 @@ app.post("/nango", async (c) => {
   const nangoWebhook = JSON.parse(rawBody);
   const result = await enqueueEvent(nangoWebhook);
 
-  if (!result.success) {
-    return c.json({ success: false, error: result.error }, 502);
+  if (!result) {
+    return c.json(
+      { success: false, message: "Cloudflare failed to enqueue this event." },
+      502,
+    );
   }
 
   return c.json({ success: true, jobId: result.jobId }, 202);
