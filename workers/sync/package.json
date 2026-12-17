@@ -17,7 +17,6 @@
   "devDependencies": {
     "@workspace/config": "workspace:*",
     "@types/node": "catalog:",
-    "dotenv": "catalog:",
     "typescript": "catalog:",
     "wrangler": "^4"
   }

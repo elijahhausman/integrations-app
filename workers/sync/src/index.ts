@@ -1,7 +1,7 @@
-import "dotenv/config";
-
 import { nangoWebhookSchema } from "@workspace/integrations";
-import { parsePayload } from "@workspace/queues";
+import { parsePayload, startJob } from "@workspace/queues";
+
+import { handleConnection } from "./lib/auth";
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
@@ -25,25 +25,24 @@ export default {
       const { event, jobId } = result;
 
       try {
-        console.log(
-          `Processing job ${jobId} from our queue: ${JSON.stringify(event, null, 2)}`,
-        );
+        await startJob({
+          jobId,
+          queueId: "nango-queue",
+          messageId: message.id,
+          payload: event,
+        });
 
         switch (event.type) {
           case "auth":
-            console.log(`Job ${jobId} is a connection event!`);
+            handleConnection(event);
             break;
 
           case "sync":
             console.log(`Job ${jobId} is a sync event!`);
             break;
 
-          case "forward":
-            console.log(`Job ${jobId} is a forward event!`);
-            break;
-
           default:
-            console.error(`Unknown Nango event:`, event);
+            console.error(`Unhandled event:`, event);
             break;
         }
       } catch (error) {
