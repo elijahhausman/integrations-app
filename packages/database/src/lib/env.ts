@@ -10,10 +10,20 @@ function loadEnv<T extends z.ZodRawShape>(schema: z.ZodObject<T>) {
   return parsed.data;
 }
 
-const env = loadEnv(
-  z.object({
-    DATABASE_URL: z.string(),
-  }),
-);
+const envSchema = z.object({
+  DATABASE_URL: z.string(),
+});
 
-export { env };
+type Env = z.infer<typeof envSchema>;
+
+let env: Env | undefined;
+
+function getEnv() {
+  if (!env) {
+    env = loadEnv(envSchema);
+  }
+
+  return env;
+}
+
+export { getEnv };

@@ -8,21 +8,26 @@ datasource db {
 }
 
 model Connection {
+  // Nango connection data
   id            String @id @default(cuid())
   connectionId  String @unique
   integrationId String
 
+  // Multi-tenant information
   userId        String
   workspaceId   String
 
+  // External identity and metadata
   externalId    String
   metadata      Json?
 
+  // Connection status
   status        ConnectionStatus @default(PENDING)
 
-  deletedAt     DateTime?
+  // Timestamps
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
 
   @@unique([workspaceId, userId, integrationId, externalId])
   @@index([workspaceId, userId, status])
@@ -31,13 +36,16 @@ model Connection {
 }
 
 model Cursor {
+  // Nango connection data
   id            String  @id @default(cuid())
   connectionId  String
   integrationId String
   
+  // Sync state
   model         String
   cursor        String? 
 
+  // Timestamps
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -46,21 +54,53 @@ model Cursor {
 }
 
 model Message {
+  // Nango connection data
   id            String @id @default(cuid())
   connectionId  String
   integrationId String
   model         String
-  externalId    String
 
+  // External references to messages
+  externalId    String
   threadId      String?
+
+  // Synced data
   snippet       String? @db.Text
   payload       Json
 
+  // Timestamps
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   @@unique([connectionId, integrationId, model, externalId])
   @@map("messages")
+}
+
+model Job {
+  id     String @id @default(uuid())
+
+  // Queue information
+  queueId             String?
+  cloudflareMessageId String?
+
+  // Execution state
+  status       JobStatus @default(PENDING)
+  attempts     Int       @default(0)
+  errorMessage String?
+
+  // Job input and output
+  payload Json?
+  result  Json?
+
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  startedAt   DateTime?
+  completedAt DateTime?
+  failedAt    DateTime?
+
+  @@index([id, status])
+  @@map("jobs")
 }
 
 enum ConnectionStatus {
@@ -72,4 +112,15 @@ enum ConnectionStatus {
   REAUTH_REQUIRED
   /// The user removed the connection
   DELETED
+}
+
+enum JobStatus {
+  /// The job was enqueued but hasen't been started
+  PENDING
+  /// The job is being processed by a worker
+  PROCESSING
+  /// The job was acknowledged successfully
+  COMPLETED
+  /// The job was dead-letter queued
+  FAILED
 }
