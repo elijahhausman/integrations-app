@@ -1,15 +1,22 @@
-import { integration } from "../../lib/index.ts";
+import { integration } from "@workspace/integrations";
+
+import { createLabel } from "./tools/index.ts";
+import { onConnect, onDisconnect } from "./connection.ts";
+
+/* ~ This is a demo ~ */
 
 export default integration({
   id: "outlook",
-  version: "0.0.0",
 
   name: "Outlook",
   description: "Use Outlook to manage your emails and calendar",
   metadata: { region: "us" },
 
-  tools: [],
+  limit: 3,
+  scopes: ["Mail.Read", "Mail.Write"],
 
-  onConnect: () => true,
-  onDisconnect: () => true,
+  tools: [createLabel],
+
+  onConnect,
+  onDisconnect,
 });

@@ -1,3 +1,2 @@
-export * from "./integration/index.ts";
-export * from "./nango.ts";
-export * from "./schemas.ts";
+export * from "./integrations/index.ts";
+export * from "./nango/index.ts";

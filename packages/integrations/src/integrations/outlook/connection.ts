@@ -1,0 +1,36 @@
+import { connect, disconnect } from "@workspace/integrations";
+
+/* ~ This is a demo ~ */
+
+const onConnect = connect(async ({ tx, ctx }) => {
+  const { connectionId, integrationId, name } = ctx;
+
+  try {
+    const connection = await tx.connection.create({
+      data: {
+        connectionId,
+        integrationId,
+        userId: crypto.randomUUID(),
+        workspaceId: crypto.randomUUID(),
+        externalId: "elijah@elijahhausman.com",
+      },
+    });
+
+    return {
+      success: true,
+      externalId: connection.externalId,
+      metadata: {},
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: `Unable to connect to ${name} at this time.`,
+    };
+  }
+});
+
+const onDisconnect = disconnect(async ({ tx, ctx }) => {
+  console.log("Boo 👎👎!");
+});
+
+export { onConnect, onDisconnect };

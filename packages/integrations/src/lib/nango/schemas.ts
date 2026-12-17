@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Shared schemas
+// ~ Shared schemas ~
 
 const tagsSchema = z.object({
   user_id: z.string(),
@@ -12,13 +12,9 @@ const errorSchema = z.object({
   description: z.string(),
 });
 
-type NangoTags = z.infer<typeof tagsSchema>;
-type NangoError = z.infer<typeof errorSchema>;
-
-export type { NangoError, NangoTags };
 export { errorSchema, tagsSchema };
 
-// Nango connect schemas
+// ~ Connect schemas ~
 
 const connectSessionSchema = z.object({
   tags: tagsSchema,
@@ -32,7 +28,7 @@ const reconnectSessionSchema = z.object({
 
 export { connectSessionSchema, reconnectSessionSchema };
 
-// Webhook connection schema
+// ~ Connection schemas ~
 
 const nangoConnectionBaseSchema = z.object({
   type: z.literal("auth"),
@@ -59,11 +55,9 @@ const nangoConnectionSchema = z.discriminatedUnion("success", [
   nangoConnectionFailureSchema,
 ]);
 
-type NangoConnection = z.infer<typeof nangoConnectionSchema>;
+export { nangoConnectionSchema };
 
-export { type NangoConnection, nangoConnectionSchema };
-
-// Webhook sync schema
+// ~ Sync schemas ~
 
 const checkpointsKeySchema = z.record(
   z.string(),
@@ -109,33 +103,13 @@ const nangoSyncSchema = z.discriminatedUnion("success", [
   nangoSyncFailureSchema,
 ]);
 
-type NangoSync = z.infer<typeof nangoSyncSchema>;
+export { nangoSyncSchema };
 
-export { type NangoSync, nangoSyncSchema };
-
-// Webhook forward schema
-
-const nangoForwardSchema = z.object({
-  type: z.literal("forward"),
-  connectionId: z.uuid(),
-  providerConfigKey: z.string(),
-  from: z.string(),
-  payload: z.unknown(),
-  unverified: z.boolean().optional(),
-});
-
-type NangoForward = z.infer<typeof nangoForwardSchema>;
-
-export { type NangoForward, nangoForwardSchema };
-
-// Unified webhook schema
+// ~ Unified webhook schemas ~
 
 const nangoWebhookSchema = z.discriminatedUnion("type", [
   nangoConnectionSchema,
   nangoSyncSchema,
-  nangoForwardSchema,
 ]);
 
-type NangoWebhook = z.infer<typeof nangoWebhookSchema>;
-
-export { type NangoWebhook, nangoWebhookSchema };
+export { nangoWebhookSchema };

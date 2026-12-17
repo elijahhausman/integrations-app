@@ -1,6 +1,6 @@
 "server only";
 
-import { type NangoTags, nango } from "../lib/index.ts";
+import { type NangoTags, getNango } from "@workspace/integrations";
 
 export async function createConnectSession(
   integrationId: string,
@@ -15,16 +15,11 @@ export async function createConnectSession(
   const requestId = crypto.randomUUID();
 
   try {
-    const { data } = await nango.createConnectSession({
+    return await getNango().createConnectSession({
       tags: { ...tags, requestId },
       allowed_integrations: [integrationId],
     });
-
-    return { success: true, data };
   } catch (error) {
-    console.error(
-      `An error occured with Nango while creating a reconnect session: ${error}`,
-    );
-    return { success: false };
+    throw new Error(`Nango failed to create a reconnect session: ${error}`);
   }
 }

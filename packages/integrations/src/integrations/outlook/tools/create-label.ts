@@ -1,4 +1,6 @@
-import { tool } from "../../../lib/index.ts";
+import { tool } from "@workspace/integrations";
+
+/* ~ This is a demo ~ */
 
 export default tool({
   name: "Create label",
