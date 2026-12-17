@@ -23,3 +23,12 @@
 12/14/26:
 
 - Thats a lot
+
+12/15/26:
+
+- Created the initial structure for defining integrations, tools, and syncs.
+- Started to work on the Nango webhook worker that processes webhooks from the queue, including logic for auth, sync, and forward events. This included creating queries for creating, finding, listing, and deleting connections from our database. This work continues into 12/16/26.
+
+12/16/26:
+
+-

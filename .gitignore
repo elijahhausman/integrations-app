@@ -1,16 +1,13 @@
-# turbo
-.turbo
-
-# cloudflare
+# ~ Config folders ~
 .wrangler
+.turbo
+.vscode/settings.json
 
-# packages
+# ~ Project outputs ~
 node_modules
-
-# build outputs
 dist
 generated
 
-# .env files
+# ~ Specific files ~
 .env*
 !.env.example
