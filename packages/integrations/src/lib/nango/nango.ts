@@ -1,28 +1,29 @@
 import { Nango } from "@nangohq/node";
 
-import { getEnv } from "../env.ts";
+const API_KEY = process.env.NANGO_API_KEY;
+const WEBHOOK_SIGNING_KEY = process.env.NANGO_WEBHOOK_SIGNING_KEY;
 
 const globalForNango = globalThis as unknown as {
   nango?: Nango;
 };
 
-function getNango() {
+export function createNango() {
+  if (!API_KEY || !WEBHOOK_SIGNING_KEY) {
+    throw new Error(`Nango is missing required environment variables`);
+  }
+
   if (globalForNango.nango) {
     return globalForNango.nango;
   }
 
-  const env = getEnv();
-
   const nango = new Nango({
-    secretKey: env.NANGO_API_KEY,
-    webhookSigningKey: env.NANGO_WEBHOOK_SIGNING_KEY,
+    secretKey: API_KEY,
+    webhookSigningKey: WEBHOOK_SIGNING_KEY,
   });
 
-  if (env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production") {
     globalForNango.nango = nango;
   }
 
   return nango;
 }
-
-export { getNango };

@@ -1,8 +1,4 @@
-import dotenv from "dotenv";
-
-dotenv.config({
-  path: ["../../.env", ".env"],
-});
+import "dotenv/config";
 
 import { defineConfig } from "prisma/config";
 

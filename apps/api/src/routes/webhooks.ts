@@ -1,4 +1,4 @@
-import { getNango } from "@workspace/integrations";
+import { createNango } from "@workspace/integrations";
 import { enqueueEvent } from "@workspace/queues";
 
 import { Hono } from "hono";
@@ -6,11 +6,10 @@ import { Hono } from "hono";
 const app = new Hono();
 
 app.post("/nango", async (c) => {
+  const nango = createNango();
+
   const rawBody = await c.req.text();
-  const isValid = getNango().verifyIncomingWebhookRequest(
-    rawBody,
-    c.req.header(),
-  );
+  const isValid = nango.verifyIncomingWebhookRequest(rawBody, c.req.header());
 
   if (!isValid) {
     return c.json({ success: false, message: "Invalid signature" }, 401);

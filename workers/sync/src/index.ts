@@ -1,13 +1,10 @@
 import { nangoWebhookSchema } from "@workspace/integrations";
-import { parsePayload, startJob } from "@workspace/queues";
+import { parsePayload, queries } from "@workspace/queues";
 
 import { handleConnection } from "./lib/auth";
 
 export default {
-  async fetch(request, env, ctx): Promise<Response> {
-    return new Response("Hello World!");
-  },
-  async queue(batch, env, ctx): Promise<void> {
+  async queue(batch): Promise<void> {
     for (const message of batch.messages) {
       const payload = message.body;
       const result = parsePayload(nangoWebhookSchema, payload);
@@ -25,7 +22,7 @@ export default {
       const { event, jobId } = result;
 
       try {
-        await startJob({
+        await queries.startJob({
           jobId,
           queueId: "nango-queue",
           messageId: message.id,

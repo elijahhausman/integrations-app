@@ -15,8 +15,21 @@
       "cache": false,
       "persistent": true
     },
-    "type": {
-      "dependsOn": ["^type"]
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "@workspace/database#build": {
+      "env": ["DATABASE_URL"]
+    },
+    "@workspace/integrations#build": {
+      "env": ["NANGO_API_KEY", "NANGO_WEBHOOK_SIGNING_KEY"]
+    },
+    "@workspace/queues#build": {
+      "env": [
+        "CLOUDFLARE_API_KEY",
+        "CLOUDFLARE_ACCOUNT_ID",
+        "CLOUDFLARE_QUEUE_ID"
+      ]
     }
   }
 }

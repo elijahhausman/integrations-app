@@ -1,4 +1,4 @@
-import { getPrisma } from "@workspace/database";
+import { createPrisma } from "@workspace/database";
 
 import type {
   ConnectInput,
@@ -10,16 +10,20 @@ import type {
 } from "../types.ts";
 
 function connect(handler: (input: ConnectInput) => ConnectResult) {
+  const prisma = createPrisma();
+
   return async (ctx: ConnectContext) => {
-    return getPrisma().$transaction(async (tx) => {
+    return prisma.$transaction(async (tx) => {
       return handler({ tx, ctx });
     });
   };
 }
 
 function disconnect(handler: (input: DisconnectInput) => DisconnectResult) {
+  const prisma = createPrisma();
+
   return async (ctx: DisconnectContext) => {
-    return getPrisma().$transaction(async (tx) => {
+    return prisma.$transaction(async (tx) => {
       return handler({ tx, ctx });
     });
   };

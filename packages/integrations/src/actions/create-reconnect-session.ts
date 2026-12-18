@@ -1,11 +1,13 @@
 "server only";
 
-import { getNango } from "@workspace/integrations";
+import { createNango } from "../lib/nango/nango.ts";
 
 export async function createReconnectSession(
   integrationId: string,
   connectionId: string,
 ) {
+  const nango = createNango();
+
   /*
     In the future, check for:
     - If the integration exists or not, and if it doesn't, return a 404 with a custom message
@@ -13,7 +15,7 @@ export async function createReconnectSession(
   */
 
   try {
-    return await getNango().createReconnectSession({
+    return await nango.createReconnectSession({
       integration_id: integrationId,
       connection_id: connectionId,
     });

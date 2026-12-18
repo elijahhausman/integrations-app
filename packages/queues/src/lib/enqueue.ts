@@ -1,32 +1,30 @@
 import type { Prisma } from "@workspace/database";
-import { createJob, type QueuePayload } from "@workspace/queues";
+import { type QueuePayload, queries } from "@workspace/queues";
 
 import axios from "axios";
 
-import { getEnv } from "./env.ts";
-
-type EnqueueEventResult = { jobId: string };
+const API_KEY = process.env.CLOUDFLARE_API_KEY;
+const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const QUEUE_ID = process.env.CLOUDFLARE_QUEUE_ID;
 
 async function enqueueEvent(
   event: Prisma.InputJsonValue,
-): Promise<EnqueueEventResult> {
-  const env = getEnv();
-
-  const apiKey = env.CLOUDFLARE_API_KEY;
-  const accountId = env.CLOUDFLARE_ACCOUNT_ID;
-  const queueId = env.CLOUDFLARE_QUEUE_ID;
+): Promise<{ jobId: string }> {
+  if (!API_KEY || !ACCOUNT_ID || !QUEUE_ID) {
+    throw new Error(`Cloudflare is missing required environment variables.`);
+  }
 
   const api = axios.create({
-    baseURL: `https://api.cloudflare.com/client/v4/accounts/${accountId}/queues/${queueId}/messages`,
+    baseURL: `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/queues/${QUEUE_ID}/messages`,
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${API_KEY}`,
     },
   });
 
   const jobId = crypto.randomUUID();
   const payload: QueuePayload = { event, jobId };
 
-  await createJob({ jobId, payload: event });
+  await queries.createJob({ jobId, payload: event });
 
   try {
     await api.post("/", { body: payload });

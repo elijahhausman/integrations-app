@@ -1,11 +1,13 @@
 "server only";
 
-import { type NangoTags, getNango } from "@workspace/integrations";
+import { type NangoTags, createNango } from "../lib/nango/index.ts";
 
 export async function createConnectSession(
   integrationId: string,
   tags: NangoTags,
 ) {
+  const nango = createNango();
+
   /*
     In the future:
     - Check that creating another connection won't excede the users connection limit for that integration, and if it does, return a 409 with a custom message
@@ -15,7 +17,7 @@ export async function createConnectSession(
   const requestId = crypto.randomUUID();
 
   try {
-    return await getNango().createConnectSession({
+    return await nango.createConnectSession({
       tags: { ...tags, requestId },
       allowed_integrations: [integrationId],
     });
