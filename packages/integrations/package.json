@@ -14,7 +14,7 @@
   "scripts": {
     "generate": "tsx scripts/generate-catalog.ts",
     "build": "pnpm run generate && tsc",
-    "type": "tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@workspace/database": "workspace:*",

@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "build": "tsc",
     "start": "wrangler dev",
-    "type": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

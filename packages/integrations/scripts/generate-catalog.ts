@@ -8,6 +8,8 @@ const output = fileURLToPath(
 );
 
 async function main() {
+  console.log("◇ Generating integrations catalog...");
+
   const entries = await readdir(root, {
     withFileTypes: true,
   });
@@ -58,7 +60,7 @@ async function main() {
   await writeFile(output, content);
 
   console.log(
-    `Generated the integrations catalog with ${integrations.length} ${integrations.length === 1 ? "integration" : "integrations"}.`,
+    `◆ Generated the integrations catalog (${integrations.length} ${integrations.length === 1 ? "integration" : "integrations"}).`,
   );
 }
 

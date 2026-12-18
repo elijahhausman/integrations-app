@@ -1,4 +1,4 @@
-import { integration } from "@workspace/integrations";
+import { integration } from "../../lib/integrations/integration/integration.ts";
 
 import { createLabel } from "./tools/index.ts";
 import { onConnect, onDisconnect } from "./connection.ts";

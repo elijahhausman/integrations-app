@@ -1,4 +1,7 @@
-import { connect, disconnect } from "@workspace/integrations";
+import {
+  connect,
+  disconnect,
+} from "../../lib/integrations/connection/connection.ts";
 
 /* ~ This is a demo ~ */
 

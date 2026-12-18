@@ -1,4 +1,4 @@
-import { tool } from "@workspace/integrations";
+import { tool } from "../../../lib/integrations/tool/tool.ts";
 
 /* ~ This is a demo ~ */
 
