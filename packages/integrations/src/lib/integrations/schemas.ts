@@ -2,7 +2,7 @@ import type { Prisma } from "@workspace/database";
 
 import { z } from "zod";
 
-// ~ Connection handler context schemas ~
+/* ~ Connection handler context schemas ~ */
 
 const connectContextSchema = z.strictObject({
   connectionId: z.string(),
@@ -18,7 +18,7 @@ const disconnectContextSchema = z.strictObject({
 
 export { connectContextSchema, disconnectContextSchema };
 
-// ~ Connection handler input schemas ~
+/* ~ Connection handler input schemas ~ */
 
 const connectInputSchema = z.strictObject({
   tx: z.custom<Prisma.TransactionClient>(),
@@ -32,7 +32,7 @@ const disconnectInputSchema = z.strictObject({
 
 export { connectInputSchema, disconnectInputSchema };
 
-// ~ Connection handler result schemas ~
+/* ~ Connection handler result schemas ~ */
 
 const connectResultSchema = z.promise(
   z.discriminatedUnion("success", [
@@ -53,21 +53,21 @@ const disconnectResultSchema = z.promise(z.void());
 
 export { connectResultSchema, disconnectResultSchema };
 
-// ~ Sync schemas ~
+/* ~ Sync schemas ~ */
 
 export const syncSchema = z.strictObject({
   name: z.string(),
   handler: z.function({ input: [], output: z.void() }),
 });
 
-// ~ Tool schemas ~
+/* ~ Tool schemas ~ */
 
 export const toolSchema = z.strictObject({
   name: z.string(),
   handler: z.function({ input: [], output: z.void() }),
 });
 
-// ~ Integration schemas ~
+/* ~ Integration schemas ~ */
 
 export const integrationSchema = z.strictObject({
   id: z.string(),

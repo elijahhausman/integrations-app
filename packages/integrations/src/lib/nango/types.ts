@@ -8,26 +8,26 @@ import type {
   nangoWebhookSchema,
 } from "./schemas.ts";
 
-// ~ Shared types ~
+/* ~ Shared types ~ */
 
 type NangoTags = z.infer<typeof tagsSchema>;
 type NangoError = z.infer<typeof errorSchema>;
 
 export type { NangoError, NangoTags };
 
-// ~ Connection types ~
+/* ~ Connection types ~ */
 
 type NangoConnection = z.infer<typeof nangoConnectionSchema>;
 
 export type { NangoConnection };
 
-// ~ Sync types ~
+/* ~ Sync types ~ */
 
 type SyncConnection = z.infer<typeof nangoSyncSchema>;
 
 export type { SyncConnection };
 
-// ~ Unified webhook types ~
+/* ~ Unified webhook types ~ */
 
 type NangoWebhook = z.infer<typeof nangoWebhookSchema>;
 

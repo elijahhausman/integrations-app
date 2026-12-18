@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// ~ Shared schemas ~
+/* ~ Shared schemas ~ */
 
 const tagsSchema = z.object({
   user_id: z.string(),
@@ -14,7 +14,7 @@ const errorSchema = z.object({
 
 export { errorSchema, tagsSchema };
 
-// ~ Connect schemas ~
+/* ~ Connect schemas ~ */
 
 const connectSessionSchema = z.object({
   tags: tagsSchema,
@@ -28,7 +28,7 @@ const reconnectSessionSchema = z.object({
 
 export { connectSessionSchema, reconnectSessionSchema };
 
-// ~ Connection schemas ~
+/* ~ Connection schemas ~ */
 
 const nangoConnectionBaseSchema = z.object({
   type: z.literal("auth"),
@@ -57,7 +57,7 @@ const nangoConnectionSchema = z.discriminatedUnion("success", [
 
 export { nangoConnectionSchema };
 
-// ~ Sync schemas ~
+/* ~ Sync schemas ~ */
 
 const checkpointsKeySchema = z.record(
   z.string(),
@@ -105,7 +105,7 @@ const nangoSyncSchema = z.discriminatedUnion("success", [
 
 export { nangoSyncSchema };
 
-// ~ Unified webhook schemas ~
+/* ~ Unified webhook schemas ~ */
 
 const nangoWebhookSchema = z.discriminatedUnion("type", [
   nangoConnectionSchema,

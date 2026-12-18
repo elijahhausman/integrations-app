@@ -42,4 +42,7 @@
 12/18/26:
 
 - Removed the .railway config because the project won't be using Railway anymore
-- Updated all of the `@workspace/config` tsconfig settings to reflect what the project actually uses (a lot of the settings I left because I didn't know what they did, but after learning what they did, I removed all the ones that wern't needed and moved around the variables to make sense for this project).
+- Updated all of the `@workspace/config` tsconfig settings to reflect what the project actually uses (a lot of the settings I left because I didn't know what they did, but after learning what they did, I removed all the ones that wern't needed and moved around the variables to make sense for this project). I also updated all `tsconfig.json` files to include their `$schema` url at the top of each file.
+- Updated the project so all environment variables are configured per-project instead of being stored at the global root. The api app validates environment variables using zod in a `env.ts` file, and Cloudflare validates environment variables during its build and against its `wrangler.jsonc` file. All `env.ts` files have been removed from individual packages, and all variables have been listed as dependencies for tasks in the `turbo.json` file. Any package that exports a client, such as `nango` or `prisma`, now do so with a factory builder function so that environment variables aren't flagged as missing during builds. They are still checked before initializing clients.
+- Renamed the `type` command to `typecheck` to reflect what it actually does.
+- Changed the output from the `generate-catalog.ts` script to look good in the terminal alongside the `tsc --noEmit` build output logs.
