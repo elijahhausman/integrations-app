@@ -22,6 +22,8 @@ const onConnect = connect(async ({ tx, ctx }) => {
       metadata: {},
     };
   } catch (error) {
+    console.error(`An error occured while connecting to ${name}:`, error);
+
     return {
       success: false,
       message: `Unable to connect to ${name} at this time.`,

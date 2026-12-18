@@ -13,7 +13,6 @@
   "devDependencies": {
     "@workspace/config": "workspace:*",
     "@biomejs/biome": "catalog:",
-    "railway": "^3.22.0",
     "turbo": "2.11.14",
     "typescript": "catalog:"
   },
