@@ -1,12 +1,12 @@
 # ~ Config folders ~
-.wrangler
 .turbo
 .vscode/settings.json
+.wrangler
 
 # ~ Project outputs ~
-node_modules
 dist
 generated
+node_modules
 
 # ~ Specific files ~
 .env*

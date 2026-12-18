@@ -1,19 +1,15 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./base.json",
   "compilerOptions": {
+    "lib": ["ESNext"],
     "types": ["node"],
-    "lib": ["ES2022"],
 
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
 
-    "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx",
-
-    "noEmit": false,
     "declaration": true,
-    "declarationMap": true,
-
-    "rewriteRelativeImportExtensions": true
+    "declarationMap": true
   }
 }
